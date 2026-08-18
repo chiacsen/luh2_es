@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this reproduction code, please cite the dataset it regenerates (below)."
+title: "SEALS_es reproduction (Version B)"
+abstract: "Reproduction code for the SEALS_es paper (Version B): 300 m SSP-RCP land-use downscaling with SEALS, out-of-sample Figure-of-Merit validation, and InVEST habitat quality."
+authors:
+  - family-names: "Colesanti Senni"
+    given-names: "Chiara"
+  - family-names: "Johnson"
+    given-names: "Justin A."
+  - family-names: "Thakrar"
+    given-names: "Sumil K."
+  - family-names: "von Jeetze"
+    given-names: "Patrick José"
+repository-code: "https://github.com/chiacsen/luh2_es"
+license: MIT
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.20632534
+    description: "Data and trained coefficients (Zenodo concept DOI, all versions)"

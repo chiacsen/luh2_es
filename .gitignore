@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+# SEALS writes project outputs under sibling dirs, never inside the repo, but ignore any local strays:
+intermediate/
+*.log
+c:/
+

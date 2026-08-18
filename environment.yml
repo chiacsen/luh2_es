@@ -1,0 +1,29 @@
+# SEALS_es reproduction environment.
+#
+# Everything geospatial comes from conda-forge so GDAL is consistent across gdal, rasterio,
+# pygeoprocessing and natcap.invest. Installing pygeoprocessing from a pip wheel (built against a
+# different GDAL) breaks a fresh env with "libgdal.<v>.dylib not loaded".
+#
+# seals is installed from its public source at the coefficient-fixed commit (8c42f63). An earlier
+# seals selected the per-class coefficient columns positionally (columns.values[-n:]), which silently
+# picked up the trailing calibration_block_index column of the coefficient file and ran allocation on
+# shifted coefficients. Reproducing with a seals from before that fix gives the wrong maps. conda-forge
+# sealsmodel can lag the fix, so pin the commit. seals requires hazelbean>=2.0.0, which provides
+# path_is_dir, and conda-forge hazelbean 2.0.0 supplies it.
+#
+#   conda env create -f environment.yml
+#   conda activate seals_es
+#
+name: seals_es
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - hazelbean=2.0.0
+  - natcap.invest=3.17.2   # habitat-quality task; max_dist read in raster CRS units (meters)
+  - matplotlib
+  - netcdf4
+  - pip
+  - pip:
+      # seals at the coefficient-fixed commit; hazelbean>=2.0.0 is already satisfied by conda above
+      - "git+https://github.com/jandrewjohnson/seals.git@8c42f63"
