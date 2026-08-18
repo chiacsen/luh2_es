@@ -252,6 +252,19 @@ def run_project(scenario_definitions_filename='luh2_es_global.csv',
         hb.create_directories(p.input_dir)
         shutil.copy(template_path, p.scenario_definitions_path)
 
+    # Stage the small project-specific inputs shipped with the repo (the corrected ESA coarse
+    # correspondence and the Borneo AOI window) into base_data if absent. The large inputs, the ESA fine
+    # maps and the trained coefficients, are external downloads documented in the README.
+    extras_dir = os.path.join(code_dir, 'base_data_extras')
+    for root, _, files in os.walk(extras_dir):
+        for name in files:
+            src = os.path.join(root, name)
+            dst = os.path.join(p.base_data_dir, os.path.relpath(src, extras_dir))
+            if not os.path.exists(dst):
+                hb.create_directories(os.path.dirname(dst))
+                shutil.copy(src, dst)
+                hb.log('staged repo input into base_data: ' + os.path.relpath(dst, p.base_data_dir))
+
     # Build the ESA coarse-state netcdf BEFORE scenario init, since seals resolves
     # coarse_projections_input_path (via get_path) while parsing the CSV. Idempotent; coarse grid 0.25 deg.
     esa_coarse_states(
